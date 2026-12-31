@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificado Verificado</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <title>Certificado Verificado - INAFORP</title>
+  <script src="https://cloudflare.com"></script>
   <style>
     body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; text-align: center; }
     .encabezado { background-color: white; padding: 15px 30px; border-bottom: 1px solid #e0e0e0; text-align: left; margin: -20px -20px 25px -20px; }
@@ -17,45 +17,84 @@
     .badge h3 { margin: 0 0 8px 0; color: #ffd700; }
     .badge p { margin: 4px 0; }
     .botones { margin-top: 30px; padding-bottom: 10px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
     .btn { background-color: #1e2a78; color: white; padding: 12px 18px; text-decoration: none; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer; }
     .btn-pdf { background-color: #c0392b; }
     .btn:hover { opacity: 0.9; }
   </style>
 </head>
 <body>
+
 <header class="encabezado">
-<img src="logo-inaforp.png" alt="Logo INAFORP">
+  <img src="logo-inaforp.png" alt="Logo INAFORP">
 </header>
+
 <div class="contenedor">
-  <img id="img1" src="certificado-109324.jpg" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
-  <img id="img2" src="certificado-109325.jpg" alt="Certificado Lado 2" class="certificado-img">
+  <img id="img1" src="" alt="Certificado Lado 1" class="certificado-img" style="margin-bottom: 15px;">
+  <img id="img2" src="" alt="Certificado Lado 2" class="certificado-img">
 
   <div class="detalles">
     <div class="info">
-      <p><strong>Institución:</strong> INAFORP</p>
-      <p><strong>Otorgado a:</strong> LUIS ALBERTO ELIAS SOSA</p>
-      <p><strong>DNI:</strong> 41607591</p>
-      <p><strong>Emitido:</strong> Lima, 25 de Julio del 2026</p>
-      <p><strong>ID de la credencial:</strong> 109324 - 109325</p>
+      <p><strong>Institución:</strong> <span id="dato-institucion"></span></p>
+      <p><strong>Otorgado a:</strong> <span id="dato-nombre"></span></p>
+      <p><strong>DNI:</strong> <span id="dato-dni"></span></p>
+      <p><strong>Emitido:</strong> <span id="dato-fecha"></span></p>
+      <p><strong>ID de la credencial:</strong> <span id="dato-id"></span></p>
     </div>
-
 
     <div class="badge">
       <h3>✓ Certificado verificado</h3>
-      <p><strong>LUIS ALBERTO ELIAS SOSA</strong></p>
+      <p><strong id="badge-nombre"></strong></p>
       <p style="font-size: 13px;">Este documento es auténtico y ha sido emitido oficialmente.</p>
     </div>
   </div>
 
   <div class="botones">
     <button onclick="descargarPDF()" class="btn btn-pdf">📄 Descargar PDF Completo</button>
-    <a href="certificado-109324.jpg" download="Certificado-Lado1.jpg" class="btn">🖼️ Imagen Lado 1</a>
-    <a href="certificado-109325.jpg" download="Certificado-Lado2.jpg" class="btn">🖼️ Imagen Lado 2</a>
+    <a id="link-img1" href="" download="Certificado-Lado1.jpg" class="btn">🖼️ Imagen Lado 1</a>
+    <a id="link-img2" href="" download="Certificado-Lado2.jpg" class="btn">🖼️ Imagen Lado 2</a>
   </div>
 </div>
 
 <script>
+  const certificados = {
+    "109324": {
+      institucion: "INAFORP",
+      nombre: "LUIS ALBERTO ELIAS SOSA",
+      dni: "41607591",
+      fecha: "Lima, 25 de Julio del 2026",
+      idCredencial: "109324 - 109325",
+      img1: "certificado-109324.jpg",
+      img2: "certificado-109325.jpg",
+      nombreArchivoPDF: "Certificado-Luis-Alberto-Elias.pdf"
+    },
+    "205142": {
+      institucion: "INAFORP",
+      nombre: "ROSA LINDAURA CRISANTO FLORES",
+      dni: "40795680",
+      fecha: "Lima, 05 de Diciembre del 2026",
+      idCredencial: "205142 - 205143",
+      img1: "certificado-205142.jpg",
+      img2: "certificado-205143.jpg",
+      nombreArchivoPDF: "Certificado-Rosa-Lindaura-Crisanto.pdf"
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const idBuscado = params.get("id") || "109324";
+  const datos = certificados[idBuscado] || certificados["109324"];
+
+  document.getElementById("dato-institucion").innerText = datos.institucion;
+  document.getElementById("dato-nombre").innerText = datos.nombre;
+  document.getElementById("badge-nombre").innerText = datos.nombre;
+  document.getElementById("dato-dni").innerText = datos.dni;
+  document.getElementById("dato-fecha").innerText = datos.fecha;
+  document.getElementById("dato-id").innerText = datos.idCredencial;
+
+  document.getElementById("img1").src = datos.img1;
+  document.getElementById("img2").src = datos.img2;
+  document.getElementById("link-img1").href = datos.img1;
+  document.getElementById("link-img2").href = datos.img2;
+
   function imagenABase64(imgElement) {
     const canvas = document.createElement("canvas");
     canvas.width = imgElement.naturalWidth;
@@ -84,7 +123,7 @@
     pdf.addPage();
     pdf.addImage(data2, 'JPEG', 0, 0, 297, 210);
 
-    pdf.save('Certificado-Luis-Alberto-Elias.pdf');
+    pdf.save(datos.nombreArchivoPDF);
   }
 </script>
 
